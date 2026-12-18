@@ -215,6 +215,16 @@
 
   button:focus-visible { outline: 3px solid #333333; outline-offset: 2px; }
 
+  .error-box {
+    background: #8B1A1A;
+    color: #FFFFFF;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    word-break: keep-all;
+  }
+  .error-box[hidden] { display: none; }
+
   .notice {
     margin-top: 44px;
     padding-top: 18px;
@@ -227,6 +237,9 @@
 </head>
 <body>
 <main>
+
+  <!-- 저장·불러오기 실패 안내 -->
+  <p class="error-box" id="errorBox" role="alert" hidden></p>
 
   <!-- 1. 제목 -->
   <header>
@@ -284,52 +297,139 @@
 </main>
 
 <script>
-  // 기본 시간표 (아직 저장하지 않고 화면에 보여 주기만 해요)
-  var WEEKDAY_SCHEDULE = [
-    { start: '10:00', end: '13:00', tasks: ['인강 듣기', '책 읽기', '청소하기'] },
-    { start: '14:00', end: '17:00', tasks: ['운동하기'] },
-    { start: '20:30', end: '21:50', tasks: ['아이들 책 읽어 주기', '인강 듣기'] }
-  ];
-  var WEEKEND_SCHEDULE = [];
+  // ───── 저장 ─────
+  // 휴대폰(브라우저) 안의 저장 공간에 'hanppyeom_v1'이라는 이름 하나로 모두 저장해요.
+  var STORAGE_KEY = 'hanppyeom_v1';
 
+  // 처음 쓸 때의 기본 시간표
+  var DEFAULT_WEEKDAY = [
+    { id: 'w1', name: '인강 듣기', start: '10:00', end: '13:00' },
+    { id: 'w2', name: '책 읽기', start: '10:00', end: '13:00' },
+    { id: 'w3', name: '청소하기', start: '10:00', end: '13:00' },
+    { id: 'w4', name: '운동하기', start: '14:00', end: '17:00' },
+    { id: 'w5', name: '아이들 책 읽어 주기', start: '20:30', end: '21:50' },
+    { id: 'w6', name: '인강 듣기', start: '20:30', end: '21:50' }
+  ];
+  var DEFAULT_WEEKEND = [];
+
+  function showError(message) {
+    var box = document.getElementById('errorBox');
+    box.textContent = message;
+    box.hidden = false;
+  }
+
+  function newData() {
+    return {
+      templates: {
+        weekday: JSON.parse(JSON.stringify(DEFAULT_WEEKDAY)),
+        weekend: JSON.parse(JSON.stringify(DEFAULT_WEEKEND))
+      },
+      days: {}
+    };
+  }
+
+  function loadData() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return newData();
+      var data = JSON.parse(raw);
+      if (!data || !data.templates || !data.days) return newData();
+      return data;
+    } catch (e) {
+      showError('기록을 불러오지 못했어요. 휴대폰 저장 공간을 확인해 주세요.');
+      return newData();
+    }
+  }
+
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      return true;
+    } catch (e) {
+      showError('저장하지 못했어요. 휴대폰 저장 공간을 확인해 주세요.');
+      return false;
+    }
+  }
+
+  // ───── 날짜 ─────
   var DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
   var now = new Date();
   var dayIndex = now.getDay();
-  var isWeekend = dayIndex === 0 || dayIndex === 6;
-  var schedule = isWeekend ? WEEKEND_SCHEDULE : WEEKDAY_SCHEDULE;
 
-  // 오늘 날짜
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  var todayKey = dateKey(now);
+  var isWeekend = dayIndex === 0 || dayIndex === 6;
+
+  // ───── 오늘 목록 만들기 ─────
+  var data = loadData();
+
+  if (!data.days[todayKey]) {
+    var template = isWeekend ? data.templates.weekend : data.templates.weekday;
+    data.days[todayKey] = {
+      date: todayKey,
+      rest: false,
+      tasks: template.map(function (t) {
+        return {
+          id: todayKey + '_' + t.id,
+          name: t.name,
+          start: t.start,
+          end: t.end,
+          done: false,
+          minutes: null,
+          note: '',
+          emoji: '',
+          carried: false,
+          carryCount: 0
+        };
+      })
+    };
+    saveData();
+  }
+  var today = data.days[todayKey];
+
+  // ───── 화면 그리기 ─────
   document.getElementById('todayDate').textContent =
     (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAY_NAMES[dayIndex] + '요일';
 
-  // 지금 할 일 카드 (모양 보기용: 오늘 첫 번째 일을 보여 줘요)
-  if (schedule.length > 0) {
-    document.getElementById('nowTask').textContent = schedule[0].tasks[0];
-    document.getElementById('nowTime').textContent = schedule[0].start + ' ~ ' + schedule[0].end;
+  // 지금 할 일 카드 (모양 보기용: 오늘 첫 번째 일을 보여 줘요. 진짜 동작은 다음 단계에서)
+  if (today.tasks.length > 0) {
+    document.getElementById('nowTask').textContent = today.tasks[0].name;
+    document.getElementById('nowTime').textContent = today.tasks[0].start + ' ~ ' + today.tasks[0].end;
   } else {
     document.getElementById('nowTask').textContent = '오늘은 정해진 일이 없어요';
     document.getElementById('nowTime').textContent = '기본 시간표 수정에서 일을 추가할 수 있어요';
   }
 
-  // 체크 버튼: 누르면 완료, 다시 누르면 취소 (아직 저장은 안 해요)
-  function toggleDone(taskEl, btn, box) {
-    var done = !taskEl.classList.contains('done');
+  function paintTask(taskEl, btn, box, done) {
     taskEl.classList.toggle('done', done);
     btn.setAttribute('aria-pressed', done ? 'true' : 'false');
     box.textContent = done ? '✓' : '';
   }
 
-  // 시간대별 체크리스트와 기록 칸
+  // 시간대별로 묶기
+  var slots = [];
+  today.tasks.forEach(function (task) {
+    var last = slots[slots.length - 1];
+    if (last && last.start === task.start && last.end === task.end) {
+      last.tasks.push(task);
+    } else {
+      slots.push({ start: task.start, end: task.end, tasks: [task] });
+    }
+  });
+
   var slotsEl = document.getElementById('slots');
-  if (schedule.length === 0) {
+  if (slots.length === 0) {
     var empty = document.createElement('p');
     empty.className = 'faint';
     empty.style.textAlign = 'center';
     empty.textContent = '오늘은 할 일이 비어 있어요.';
     slotsEl.appendChild(empty);
   }
+
   var counter = 0;
-  schedule.forEach(function (slot) {
+  slots.forEach(function (slot) {
     var slotEl = document.createElement('div');
     slotEl.className = 'slot';
 
@@ -339,7 +439,7 @@
       '<span class="faint">' + slot.tasks.length + '개</span>';
     slotEl.appendChild(head);
 
-    slot.tasks.forEach(function (name) {
+    slot.tasks.forEach(function (task) {
       counter += 1;
       var taskEl = document.createElement('div');
       taskEl.className = 'task';
@@ -347,15 +447,21 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'check-btn';
-      btn.setAttribute('aria-pressed', 'false');
       var box = document.createElement('span');
       box.className = 'check-box';
       box.setAttribute('aria-hidden', 'true');
       var label = document.createElement('span');
-      label.textContent = name;
+      label.textContent = task.name;
       btn.appendChild(box);
       btn.appendChild(label);
-      btn.addEventListener('click', function () { toggleDone(taskEl, btn, box); });
+      paintTask(taskEl, btn, box, task.done);
+
+      // 누르면 완료, 다시 누르면 취소. 누를 때마다 바로 저장해요.
+      btn.addEventListener('click', function () {
+        task.done = !task.done;
+        paintTask(taskEl, btn, box, task.done);
+        saveData();
+      });
       taskEl.appendChild(btn);
 
       var rec = document.createElement('div');
@@ -380,7 +486,7 @@
     slotsEl.appendChild(slotEl);
   });
 
-  // 이번 주 막대 7개 (월~일). 아직 기록이 없어서 막대는 비어 있어요.
+  // 이번 주 막대 7개 (월~일). 퍼센트 계산은 다음 단계에서 넣어요.
   var weekEl = document.getElementById('week');
   var namesEl = document.getElementById('dayNames');
   [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
