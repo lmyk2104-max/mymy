@@ -13,113 +13,189 @@
     color: #333333;
     font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
     font-size: 18px;
-    line-height: 1.5;
+    line-height: 1.6;
     overflow-x: hidden;
   }
   main {
     max-width: 430px;
     margin: 0 auto;
-    padding: 20px 16px 32px;
+    padding: 36px 20px 40px;
   }
-  h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; }
-  h2 { font-size: 21px; margin: 0 0 12px; }
-  h3 { font-size: 19px; margin: 0 0 10px; }
-  section { margin-top: 24px; }
+  p { margin: 0; }
   .faint { color: rgba(51, 51, 51, 0.5); }
-  .card {
+  section { margin-top: 44px; }
+
+  /* 제목 */
+  header { text-align: left; }
+  h1 {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin: 0;
+    word-break: keep-all;
+  }
+  .subtitle { font-size: 18px; margin-top: 4px; word-break: keep-all; }
+  .today-line {
+    margin-top: 22px;
+    padding: 14px 0;
+    border-top: 1px solid #333333;
+    border-bottom: 1px solid #E6E6E6;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 18px;
+  }
+  .today-percent { font-size: 22px; font-weight: 700; }
+
+  /* 가운데 제목 + 양옆 가는 선 */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 18px;
+    letter-spacing: 1px;
+  }
+  .section-title::before, .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
     background: #E6E6E6;
-    border-radius: 16px;
-    padding: 16px;
   }
 
-  /* 날짜와 오늘 퍼센트 */
-  .today-line { font-size: 19px; margin: 0; }
-
-  /* 지금 할 일 카드 */
-  .now-card { padding: 22px 18px; border: 3px solid #333333; }
-  .now-label { font-size: 18px; margin: 0 0 4px; }
-  .now-task { font-size: 28px; font-weight: 700; line-height: 1.3; margin: 0; word-break: keep-all; }
-  .now-time { font-size: 19px; margin: 6px 0 0; }
+  /* 지금 할 일 */
+  .now {
+    text-align: center;
+    padding: 28px 16px;
+    background: #E6E6E6;
+  }
+  .now-label { font-size: 18px; letter-spacing: 2px; }
+  .now-task {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-top: 10px;
+    word-break: keep-all;
+  }
+  .now-time { font-size: 18px; margin-top: 8px; }
 
   /* 어제 못 한 일 */
   .missed {
     background: #8B1A1A;
     color: #FFFFFF;
-    border-radius: 16px;
-    padding: 16px;
+    padding: 20px;
   }
-  .missed h2 { color: #FFFFFF; }
-  .missed p { margin: 0; }
+  .missed-title { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
 
-  /* 시간대별 체크리스트 */
-  .slot { margin-top: 20px; }
-  .slot:first-of-type { margin-top: 0; }
-  .slot-time { font-size: 19px; font-weight: 700; margin: 0 0 10px; }
-  .task { margin-bottom: 14px; }
+  /* 시간대별 표 */
+  .slot { margin-bottom: 28px; }
+  .slot:last-child { margin-bottom: 0; }
+  .slot-head {
+    background: #E6E6E6;
+    padding: 12px 16px;
+    font-size: 19px;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+  }
+  .task {
+    border-bottom: 1px solid #E6E6E6;
+    padding: 6px 0 16px;
+  }
   .check-btn {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     width: 100%;
     min-height: 56px;
-    padding: 10px 14px;
-    background: #E6E6E6;
+    padding: 8px 4px;
+    background: transparent;
     color: #333333;
-    border: 2px solid #333333;
-    border-radius: 12px;
+    border: none;
     font: inherit;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 700;
     text-align: left;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
   .check-box {
     flex: none;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border: 2px solid #333333;
-    border-radius: 8px;
-    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+    color: #FFFFFF;
   }
+  /* 완료한 일: 진한 회색 바탕, 흰 글씨, ✓ */
+  .task.done .check-btn {
+    background: #4A4A4A;
+    color: #FFFFFF;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .task.done .check-box { border-color: #FFFFFF; }
+
   .record {
-    background: #FFFFFF;
-    border-radius: 12px;
+    display: flex;
+    gap: 12px;
     margin-top: 8px;
-    padding: 12px;
+    padding: 0 4px;
   }
-  .record label { display: block; font-size: 18px; margin-bottom: 4px; }
-  .record .row { margin-bottom: 10px; }
-  .record .row:last-child { margin-bottom: 0; }
+  .record .field { min-width: 0; }
+  .record .field.minutes { flex: 0 0 104px; }
+  .record .field.note { flex: 1; }
+  .record label { display: block; font-size: 18px; }
+  .input-line { display: flex; align-items: center; gap: 6px; }
   input[type="number"], input[type="text"] {
     width: 100%;
     min-height: 48px;
-    padding: 8px 12px;
+    padding: 6px 2px;
     font: inherit;
     font-size: 18px;
     color: #333333;
-    background: #FFFFFF;
-    border: 2px solid #4A4A4A;
-    border-radius: 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(51, 51, 51, 0.4);
+    border-radius: 0;
   }
-  .minutes-wrap { display: flex; align-items: center; gap: 8px; }
-  .minutes-wrap input { width: 120px; }
-  input::placeholder { color: rgba(51, 51, 51, 0.5); }
+  input::placeholder { color: rgba(51, 51, 51, 0.4); }
+  input:focus { outline: none; border-bottom: 2px solid #333333; }
 
   /* 이번 주 요약 */
-  .week { display: flex; justify-content: space-between; gap: 6px; }
+  .week {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 0;
+  }
   .day { flex: 1; min-width: 0; text-align: center; }
   .bar-area {
     height: 110px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    background: #FFFFFF;
-    border-radius: 8px;
   }
-  .bar { width: 70%; background: #4A4A4A; border-radius: 6px 6px 0 0; }
-  .day-name { font-size: 18px; margin-top: 4px; }
-  .day-name.today { font-weight: 700; text-decoration: underline; }
-  .month-line { margin: 14px 0 0; font-size: 19px; }
+  .bar { width: 60%; background: #4A4A4A; }
+  .day-names { display: flex; gap: 8px; margin-top: 8px; }
+  .day-name { flex: 1; text-align: center; font-size: 18px; }
+  .day-name.today { font-weight: 800; }
+  .month-line {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #E6E6E6;
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+  }
+  .month-line strong { font-size: 22px; }
 
   /* 아래쪽 버튼 */
   .bottom-buttons { display: flex; flex-direction: column; gap: 14px; }
@@ -127,19 +203,26 @@
     width: 100%;
     min-height: 56px;
     padding: 10px 16px;
-    background: #E6E6E6;
+    background: #FFFFFF;
     color: #333333;
-    border: 2px solid #333333;
-    border-radius: 14px;
+    border: 1px solid #333333;
     font: inherit;
     font-size: 19px;
     font-weight: 700;
+    letter-spacing: 1px;
     cursor: pointer;
   }
 
-  button:focus-visible, input:focus-visible { outline: 3px solid #333333; outline-offset: 2px; }
+  button:focus-visible { outline: 3px solid #333333; outline-offset: 2px; }
 
-  .notice { margin-top: 28px; font-size: 18px; text-align: center; }
+  .notice {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid #E6E6E6;
+    font-size: 18px;
+    text-align: center;
+    word-break: keep-all;
+  }
 </style>
 </head>
 <body>
@@ -147,14 +230,18 @@
 
   <!-- 1. 제목 -->
   <header>
-    <h1>오늘도 나의 한 뼘 자라기</h1>
+    <h1>오늘도 나의<br>한 뼘 자라기</h1>
+    <p class="subtitle faint">나를 성장시키는 하루하루 자기계발 루틴</p>
     <!-- 2. 오늘 날짜와 오늘 성공 퍼센트 -->
-    <p class="today-line"><span id="todayDate"></span> · 오늘 <span id="todayPercent">-</span></p>
+    <div class="today-line">
+      <span id="todayDate"></span>
+      <span>오늘 <span class="today-percent" id="todayPercent">-</span></span>
+    </div>
   </header>
 
   <!-- 3. 지금 할 일 -->
   <section aria-labelledby="nowTitle">
-    <div class="card now-card">
+    <div class="now">
       <p class="now-label" id="nowTitle">지금 할 일</p>
       <p class="now-task" id="nowTask">여기에 지금 할 일이 크게 나와요</p>
       <p class="now-time faint" id="nowTime">시간대가 함께 보여요</p>
@@ -164,24 +251,23 @@
   <!-- 4. 어제 못 한 일 -->
   <section>
     <div class="missed">
-      <h2>오늘은 꼭!</h2>
+      <p class="missed-title">오늘은 꼭!</p>
       <p>어제 못 한 일이 없어요.</p>
     </div>
   </section>
 
   <!-- 5. 시간대별 체크리스트와 기록 칸 -->
   <section aria-labelledby="listTitle">
-    <h2 id="listTitle">오늘의 할 일</h2>
+    <h2 class="section-title" id="listTitle">오늘의 할 일</h2>
     <div id="slots"></div>
   </section>
 
   <!-- 6. 이번 주 요약과 이번 달 성공 퍼센트 -->
   <section aria-labelledby="weekTitle">
-    <div class="card">
-      <h2 id="weekTitle">이번 주 요약</h2>
-      <div class="week" id="week"></div>
-      <p class="month-line">이번 달 성공 <strong>-</strong></p>
-    </div>
+    <h2 class="section-title" id="weekTitle">이번 주 요약</h2>
+    <div class="week" id="week"></div>
+    <div class="day-names" id="dayNames"></div>
+    <div class="month-line"><span>이번 달 성공</span><strong>-</strong></div>
   </section>
 
   <!-- 7. 아래쪽 버튼 -->
@@ -193,7 +279,7 @@
   </section>
 
   <!-- 8. 안내 문구 -->
-  <p class="notice faint">기록은 이 휴대폰에만 저장돼요. 인터넷 기록을 지우면 사라질 수 있어요.</p>
+  <p class="notice faint">기록은 이 휴대폰에만 저장돼요.<br>인터넷 기록을 지우면 사라질 수 있어요.</p>
 
 </main>
 
@@ -219,10 +305,18 @@
   // 지금 할 일 카드 (모양 보기용: 오늘 첫 번째 일을 보여 줘요)
   if (schedule.length > 0) {
     document.getElementById('nowTask').textContent = schedule[0].tasks[0];
-    document.getElementById('nowTime').textContent = schedule[0].start + '~' + schedule[0].end;
+    document.getElementById('nowTime').textContent = schedule[0].start + ' ~ ' + schedule[0].end;
   } else {
     document.getElementById('nowTask').textContent = '오늘은 정해진 일이 없어요';
     document.getElementById('nowTime').textContent = '기본 시간표 수정에서 일을 추가할 수 있어요';
+  }
+
+  // 체크 버튼: 누르면 완료, 다시 누르면 취소 (아직 저장은 안 해요)
+  function toggleDone(taskEl, btn, box) {
+    var done = !taskEl.classList.contains('done');
+    taskEl.classList.toggle('done', done);
+    btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+    box.textContent = done ? '✓' : '';
   }
 
   // 시간대별 체크리스트와 기록 칸
@@ -230,18 +324,20 @@
   if (schedule.length === 0) {
     var empty = document.createElement('p');
     empty.className = 'faint';
+    empty.style.textAlign = 'center';
     empty.textContent = '오늘은 할 일이 비어 있어요.';
     slotsEl.appendChild(empty);
   }
   var counter = 0;
   schedule.forEach(function (slot) {
     var slotEl = document.createElement('div');
-    slotEl.className = 'slot card';
+    slotEl.className = 'slot';
 
-    var timeEl = document.createElement('p');
-    timeEl.className = 'slot-time';
-    timeEl.textContent = slot.start + '~' + slot.end;
-    slotEl.appendChild(timeEl);
+    var head = document.createElement('div');
+    head.className = 'slot-head';
+    head.innerHTML = '<span>' + slot.start + ' ~ ' + slot.end + '</span>' +
+      '<span class="faint">' + slot.tasks.length + '개</span>';
+    slotEl.appendChild(head);
 
     slot.tasks.forEach(function (name) {
       counter += 1;
@@ -259,20 +355,21 @@
       label.textContent = name;
       btn.appendChild(box);
       btn.appendChild(label);
+      btn.addEventListener('click', function () { toggleDone(taskEl, btn, box); });
       taskEl.appendChild(btn);
 
       var rec = document.createElement('div');
       rec.className = 'record';
       rec.innerHTML =
-        '<div class="row">' +
-          '<label for="min' + counter + '">실제로 한 시간</label>' +
-          '<div class="minutes-wrap">' +
+        '<div class="field minutes">' +
+          '<label class="faint" for="min' + counter + '">한 시간</label>' +
+          '<div class="input-line">' +
             '<input type="number" id="min' + counter + '" inputmode="numeric" min="0" placeholder="0">' +
             '<span>분</span>' +
           '</div>' +
         '</div>' +
-        '<div class="row">' +
-          '<label for="note' + counter + '">기록</label>' +
+        '<div class="field note">' +
+          '<label class="faint" for="note' + counter + '">기록</label>' +
           '<input type="text" id="note' + counter + '" placeholder="예: 30쪽 읽음">' +
         '</div>';
       taskEl.appendChild(rec);
@@ -285,8 +382,8 @@
 
   // 이번 주 막대 7개 (월~일). 아직 기록이 없어서 막대는 비어 있어요.
   var weekEl = document.getElementById('week');
-  var WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
-  WEEK_ORDER.forEach(function (d) {
+  var namesEl = document.getElementById('dayNames');
+  [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
     var dayEl = document.createElement('div');
     dayEl.className = 'day';
     var area = document.createElement('div');
@@ -295,12 +392,13 @@
     bar.className = 'bar';
     bar.style.height = '0%';
     area.appendChild(bar);
+    dayEl.appendChild(area);
+    weekEl.appendChild(dayEl);
+
     var name = document.createElement('div');
     name.className = 'day-name' + (d === dayIndex ? ' today' : '');
     name.textContent = DAY_NAMES[d];
-    dayEl.appendChild(area);
-    dayEl.appendChild(name);
-    weekEl.appendChild(dayEl);
+    namesEl.appendChild(name);
   });
 </script>
 </body>
